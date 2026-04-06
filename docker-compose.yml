@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  dogsapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_HTTP_PORTS=80
+      - Jwt__Key=SuperSecretKeyForJWTAuthentication2024MustBeAtLeast32CharactersLongForHS256Algorithm
+      - Jwt__Issuer=DogsApi
+      - Jwt__Audience=DogsApiUsers
+    volumes:
+      - ./DogsApi/dogs.json:/app/dogs.json
+      - ./logs:/app/logs
+    restart: unless-stopped

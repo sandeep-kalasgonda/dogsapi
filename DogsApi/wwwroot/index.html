@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dogs Breed Manager</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container { 
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h1 { 
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .auth-section { 
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .auth-section h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .auth-section input { 
+            padding: 12px 15px;
+            margin-right: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .auth-section input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn { 
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-danger { 
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+        
+        .btn-danger:hover { 
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+        
+        .btn-success { 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.6);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+            box-shadow: 0 4px 15px rgba(168, 237, 234, 0.4);
+        }
+        
+        .status { 
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .status.success { 
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        
+        .status.error { 
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .breeds-grid { 
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .breed-card { 
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .breed-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .breed-card:hover { 
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+        
+        .breed-card h3 { 
+            color: #667eea;
+            margin-bottom: 15px;
+            text-transform: capitalize;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .breed-card h3::before {
+            content: '🐕';
+            font-size: 1.2em;
+        }
+        
+        .sub-breeds { 
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        
+        .sub-breeds li { 
+            list-style: none;
+            color: #666;
+            text-transform: capitalize;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .sub-breeds li::before {
+            content: '▸';
+            position: absolute;
+            left: -20px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .no-sub-breeds {
+            color: #999;
+            font-style: italic;
+            padding: 10px 0;
+        }
+        
+        .actions { 
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .actions button { 
+            flex: 1;
+            padding: 8px 15px;
+            font-size: 13px;
+        }
+        
+        .form-section { 
+            margin: 30px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-section h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 1.5em;
+        }
+        
+        .form-section input,
+        .form-section textarea { 
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .form-section input:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-section textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .breed-count {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .breed-count strong {
+            color: #667eea;
+            font-size: 1.3em;
+        }
+        
+        .hidden { 
+            display: none;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .breeds-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .toolbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐕 Dog Breeds Manager</h1>
+            <p class="subtitle">Manage and explore dog breeds from around the world</p>
+        </div>
+        
+        <div class="auth-section" id="authSection">
+            <h3>🔐 Login Required for Create/Update/Delete</h3>
+            <input type="text" id="username" placeholder="Username" value="admin">
+            <input type="password" id="password" placeholder="Password" value="demo123">
+            <button class="btn" onclick="login()">Login</button>
+            <div id="authStatus"></div>
+        </div>
+
+        <div class="form-section hidden" id="createSection">
+            <h3>➕ Create New Breed</h3>
+            <input type="text" id="newBreed" placeholder="Breed name (e.g., husky)">
+            <textarea id="newSubBreeds" placeholder="Sub-breeds (comma separated, e.g., siberian, alaskan)" rows="3"></textarea>
+            <button class="btn btn-success" onclick="createBreed()">Create Breed</button>
+        </div>
+
+        <div id="status"></div>
+
+        <div class="toolbar">
+            <div class="breed-count">
+                Total Breeds: <strong id="breedCount">0</strong>
+            </div>
+            <button class="btn btn-secondary" onclick="loadBreeds()">🔄 Refresh Breeds</button>
+        </div>
+
+        <div class="breeds-grid" id="breedsContainer">
+            <div class="loading">Loading breeds...</div>
+        </div>
+    </div>
+
+    <script>
+        let token = null;
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    token = data.token;
+                    showStatus('authStatus', '✅ Logged in successfully!', 'success');
+                    document.getElementById('createSection').classList.remove('hidden');
+                } else {
+                    showStatus('authStatus', '❌ Login failed. Use password: demo123', 'error');
+                }
+            } catch (error) {
+                showStatus('authStatus', '❌ Login error: ' + error.message, 'error');
+            }
+        }
+
+        async function loadBreeds() {
+            try {
+                const response = await fetch('/api/breeds');
+                const breeds = await response.json();
+                
+                const container = document.getElementById('breedsContainer');
+                container.innerHTML = '';
+
+                if (Object.keys(breeds).length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🐕</div>
+                            <h3>No breeds found</h3>
+                            <p>Login and create your first breed!</p>
+                        </div>
+                    `;
+                } else {
+                    for (const [breed, subBreeds] of Object.entries(breeds)) {
+                        const card = document.createElement('div');
+                        card.className = 'breed-card';
+                        card.innerHTML = `
+                            <h3>${breed}</h3>
+                            ${subBreeds.length > 0 ? `
+                                <ul class="sub-breeds">
+                                    ${subBreeds.map(sub => `<li>${sub}</li>`).join('')}
+                                </ul>
+                            ` : '<p class="no-sub-breeds">No sub-breeds</p>'}
+                            <div class="actions">
+                                <button class="btn btn-danger" onclick="deleteBreed('${breed}')">🗑️ Delete</button>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    }
+                }
+                
+                document.getElementById('breedCount').textContent = Object.keys(breeds).length;
+                showStatus('status', `✅ Loaded ${Object.keys(breeds).length} breeds`, 'success');
+            } catch (error) {
+                showStatus('status', '❌ Error loading breeds: ' + error.message, 'error');
+            }
+        }
+
+        async function createBreed() {
+            if (!token) {
+                showStatus('status', '❌ Please login first', 'error');
+                return;
+            }
+
+            const breed = document.getElementById('newBreed').value.trim().toLowerCase();
+            const subBreedsText = document.getElementById('newSubBreeds').value.trim();
+            const subBreeds = subBreedsText ? subBreedsText.split(',').map(s => s.trim()) : [];
+
+            if (!breed) {
+                showStatus('status', '❌ Breed name is required', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/breeds', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ breed, subBreeds })
+                });
+
+                if (response.ok) {
+                    showStatus('status', `✅ Breed "${breed}" created successfully!`, 'success');
+                    document.getElementById('newBreed').value = '';
+                    document.getElementById('newSubBreeds').value = '';
+                    loadBreeds();
+                } else if (response.status === 401) {
+                    showStatus('status', '❌ Unauthorized. Please login again.', 'error');
+                    token = null;
+                    document.getElementById('createSection').classList.add('hidden');
+                } else if (response.status === 409) {
+                    const error = await response.text();
+                    showStatus('status', '❌ ' + error, 'error');
+                } else {
+                    const error = await response.text();
+                    showStatus('status', '❌ Error: ' + error, 'error');
+                }
+            } catch (error) {
+                showStatus('status', '❌ Error creating breed: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteBreed(breed) {
+            if (!token) {
+                showStatus('status', '❌ Please login first', 'error');
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to delete "${breed}"?`)) return;
+
+            try {
+                const response = await fetch(`/api/breeds/${breed}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    showStatus('status', `✅ Breed "${breed}" deleted successfully!`, 'success');
+                    loadBreeds();
+                } else if (response.status === 401) {
+                    showStatus('status', '❌ Unauthorized. Please login again.', 'error');
+                    token = null;
+                    document.getElementById('createSection').classList.add('hidden');
+                } else {
+                    showStatus('status', '❌ Error deleting breed', 'error');
+                }
+            } catch (error) {
+                showStatus('status', '❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        function showStatus(elementId, message, type) {
+            const statusDiv = document.getElementById(elementId);
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            setTimeout(() => statusDiv.textContent = '', 5000);
+        }
+
+        // Load breeds on page load
+        loadBreeds();
+    </script>
+</body>
+</html>
